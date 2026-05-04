@@ -1,27 +1,46 @@
-import { View, Text, Image, StyleSheet } from "react-native";
+import {
+  View,
+  Text,
+  Image,
+  StyleSheet,
+} from "react-native";
 
-export default function RecipeCard({ title, image }) {
+export default function RecipeCard({
+  title,
+  image,
+}) {
   return (
     <View style={styles.card}>
-      <Image source={{ uri: image }} style={styles.image} />
-      <Text style={styles.title}>{title}</Text>
+
+      <Image
+        source={{ uri: image }}
+        style={styles.image}
+      />
+
+      <Text style={styles.title}>
+        {title}
+      </Text>
+
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: "#fff",
-    borderRadius: 10,
-    marginBottom: 15,
+    backgroundColor: "white",
+    borderRadius: 15,
     overflow: "hidden",
+    marginBottom: 20,
   },
+
   image: {
     width: "100%",
-    height: 150,
+    height: 180,
   },
+
   title: {
-    padding: 10,
+    padding: 15,
+    fontSize: 16,
     fontWeight: "bold",
   },
 });
