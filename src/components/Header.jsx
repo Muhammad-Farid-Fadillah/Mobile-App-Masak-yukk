@@ -12,8 +12,9 @@ export default function Header() {
 
 const styles = StyleSheet.create({
   container: {
-    padding: 20,
+    padding: 30,
     backgroundColor: colors.primary,
+    paddingTop: 50,
   },
   title: {
     fontSize: 24,
