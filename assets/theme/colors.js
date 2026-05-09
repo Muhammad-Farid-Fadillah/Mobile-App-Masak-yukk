@@ -5,4 +5,5 @@ export const colors = {
     white: "#dadde4",
     gray: "#707070",
     Recipe : "#f4f6f8",
+    Search : "#cfcfcf",
   };
