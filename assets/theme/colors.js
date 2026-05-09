@@ -1,7 +1,8 @@
 export const colors = {
-    primary: "#FF7A00",
-    secondary: "#FFE8D6",
-    text: "#333",
-    white: "#fff",
-    gray: "#888"
+    primary: "#222a3d",
+    secondary: "#eef1f5",
+    text: "#000000",
+    white: "#dadde4",
+    gray: "#707070",
+    Recipe : "#f4f6f8",
   };

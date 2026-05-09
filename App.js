@@ -1,11 +1,10 @@
-import { StatusBar } from 'expo-status-bar';
-import Profile from "./src/screens/Profile";
+import { NavigationContainer } from "@react-navigation/native";
+import Router from "./src/navigation/Router";
 
 export default function App() {
   return (
-    <>
-      <Profile />
-      <StatusBar style="auto" />
-    </>
+    <NavigationContainer>
+      <Router />
+    </NavigationContainer>
   );
 }

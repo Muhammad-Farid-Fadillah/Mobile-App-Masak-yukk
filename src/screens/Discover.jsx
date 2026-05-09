@@ -65,12 +65,14 @@ const styles = StyleSheet.create({
 
   searchContainer: {
     paddingHorizontal: 20,
+    
   },
 
   searchInput: {
     backgroundColor: "white",
     padding: 15,
     borderRadius: 15,
+    borderWidth: 0.5,
   },
 
   section: {

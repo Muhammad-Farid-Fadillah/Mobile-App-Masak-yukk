@@ -2,9 +2,9 @@ export const RecipeList = [
   {
     id: 1,
     title: "Nasi Goreng Spesial",
-    category: "Popular",
+    category: "Ayam",
     image:
-      "https://images.unsplash.com/photo-1604908176997-431221d1b31e",
+      "https://i.pinimg.com/736x/bb/52/17/bb5217d0494ed325bbc4b425b2f9f5c6.jpg",
     createdAt: "10 Mei 2026",
   },
 

@@ -1,7 +1,6 @@
 import { View } from "react-native";
 
 import RecipeCard from "./RecipeCard";
-
 import { RecipeList } from "../data/recipes";
 
 export default function ListBlog() {
@@ -11,8 +10,7 @@ export default function ListBlog() {
       {RecipeList.map((item) => (
         <RecipeCard
           key={item.id}
-          title={item.title}
-          image={item.image}
+          item={item}
         />
       ))}
 
