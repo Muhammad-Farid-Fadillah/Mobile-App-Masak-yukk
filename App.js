@@ -1,10 +1,10 @@
 import { StatusBar } from 'expo-status-bar';
-import Navigation from "./src/navigation";
+import Profile from "./src/screens/Profile";
 
 export default function App() {
   return (
     <>
-      <Navigation />
+      <Profile />
       <StatusBar style="auto" />
     </>
   );

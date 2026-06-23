@@ -1,39 +1,60 @@
-import { ScrollView, View, Text, StyleSheet } from "react-native";
+import {
+  ScrollView,
+  View,
+  Text,
+  StyleSheet,
+} from "react-native";
+
+import { useState } from "react";
+
 import Header from "../components/Header";
 import CategoryCard from "../components/CategoryCard";
-import RecipeCard from "../components/RecipeCard";
+import ListBlog from "../components/ListBlog";
+
+import { colors, fonts } from "../../assets/theme";
+
+import { CategoryList } from "../data/categories";
 
 export default function HomeScreen() {
+
+  const [selectedCategory, setSelectedCategory] =
+    useState(1);
+
   return (
     <ScrollView style={styles.container}>
 
       <Header />
 
-      {/* Kategori */}
+      {/* Category */}
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Kategori</Text>
+        <Text style={styles.sectionTitle}>
+          Kategori
+        </Text>
 
-        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-          <CategoryCard title="Ayam" />
-          <CategoryCard title="Seafood" />
-          <CategoryCard title="Dessert" />
-          <CategoryCard title="Minuman" />
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+        >
+          {CategoryList.map((item) => (
+            <CategoryCard
+              key={item.id}
+              item={item}
+              selected={selectedCategory}
+              onPress={() =>
+                setSelectedCategory(item.id)
+              }
+            />
+          ))}
         </ScrollView>
       </View>
 
-      {/* Resep */}
+      {/* Blog */}
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Resep Populer</Text>
+        <Text style={styles.sectionTitle}>
+          Resep Populer
+        </Text>
 
-        <RecipeCard
-          title="Nasi Goreng Spesial"
-          image=""
-        />
-
-        <RecipeCard
-          title="Ayam Bakar Madu"
-          image=""
-        />
+        <ListBlog />
       </View>
 
     </ScrollView>
@@ -43,13 +64,18 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: colors.secondary,
   },
+
   section: {
-    padding: 20,
+    paddingHorizontal: 20,
+    paddingTop: 20,
   },
+
   sectionTitle: {
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: "bold",
-    marginBottom: 10,
+    marginBottom: 15,
+    color: colors.text,
   },
 });

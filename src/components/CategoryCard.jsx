@@ -1,22 +1,58 @@
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import {
+  TouchableOpacity,
+  Text,
+  StyleSheet,
+} from "react-native";
+
 import { colors } from "../../assets/theme";
 
-export default function CategoryCard({ title }) {
+export default function CategoryCard({
+  item,
+  selected,
+  onPress,
+}) {
+
+  const active = item?.id === selected;
+
   return (
-    <TouchableOpacity style={styles.card}>
-      <Text style={styles.text}>{title}</Text>
+    <TouchableOpacity
+      style={[
+        styles.card,
+        active && styles.activeCard,
+      ]}
+      onPress={onPress}
+    >
+      <Text
+        style={[
+          styles.text,
+          active && styles.activeText,
+        ]}
+      >
+        {item?.categoryName}
+      </Text>
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: colors.secondary,
-    padding: 15,
-    borderRadius: 10,
+    paddingHorizontal: 18,
+    paddingVertical: 10,
+    borderRadius: 20,
+    backgroundColor: "#eee",
     marginRight: 10,
   },
+
+  activeCard: {
+    backgroundColor: colors.primary,
+  },
+
   text: {
+    color: "#333",
     fontWeight: "bold",
+  },
+
+  activeText: {
+    color: "white",
   },
 });
