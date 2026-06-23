@@ -3,32 +3,41 @@ import {
   Text,
   Image,
   StyleSheet,
+  TouchableOpacity,
 } from "react-native";
 
-export default function RecipeCard({
-  title,
-  image,
-}) {
-  return (
-    <View style={styles.card}>
+import { useNavigation } from "@react-navigation/native";
+import { colors, fonts } from "../../assets/theme";
 
+export default function RecipeCard({ item }) {
+
+  const navigation = useNavigation();
+
+  return (
+    <TouchableOpacity
+      style={styles.card}
+      activeOpacity={0.8}
+      onPress={() =>
+        navigation.navigate("RecipeDetail", { item })
+      }
+    >
       <Image
-        source={{ uri: image }}
+        source={{ uri: item?.image }}
         style={styles.image}
       />
 
       <Text style={styles.title}>
-        {title}
+        {item?.title}
       </Text>
-
-    </View>
+    </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: "white",
+    backgroundColor: colors.white,
     borderRadius: 15,
+    borderWidth: 0.5,
     overflow: "hidden",
     marginBottom: 20,
   },

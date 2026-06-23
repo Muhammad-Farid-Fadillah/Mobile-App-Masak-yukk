@@ -7,7 +7,7 @@ import {
   ScrollView,
 } from "react-native";
 
-import { colors } from "../../assets/theme";
+import { colors , fonts} from "../../assets/theme";
 
 import ListBlog from "../components/ListBlog";
 
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.secondary,
-    paddingTop: 30,
+    paddingTop: 40,
   },
 
   profileContainer: {
@@ -101,9 +101,10 @@ const styles = StyleSheet.create({
   },
 
   profileImage: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
+    width: 150,
+    height: 150,
+    borderRadius: 80,
+    borderWidth: 1,
   },
 
   name: {

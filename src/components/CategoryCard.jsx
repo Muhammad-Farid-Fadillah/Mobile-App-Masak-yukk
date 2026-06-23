@@ -39,7 +39,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingVertical: 10,
     borderRadius: 20,
-    backgroundColor: "#eee",
+    backgroundColor: colors.white,
+    borderWidth: 1,
     marginRight: 10,
   },
 
